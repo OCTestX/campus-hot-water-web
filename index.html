@@ -298,7 +298,7 @@
         <div class="small" style="padding-top:6px">粘贴卖家发给你的激活凭证即可使用</div>
       </div>
     </div>
-    <a class="card variant clickable" href="app.apk" download
+    <a class="card variant clickable" href="app.apk?v=1.3" download
        style="display:block;text-decoration:none;color:inherit">
       <div class="login-card-inner">
         <div class="row-between">
@@ -945,7 +945,7 @@ $('recentCard').onclick = () => {
   renderRecords();
   refresh();
 };
-$('downloadBtn').onclick = () => { location.href = 'app.apk'; };
+$('downloadBtn').onclick = () => { location.href = "app.apk?v=1.3"; };
 $('copyPromptBtn').onclick = async () => {
   if (await copyText(agentPrompt(cred)))
     setManageMsg('AI 提示词已复制，粘贴给你的 AI 即可使用', true);

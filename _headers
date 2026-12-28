@@ -1,0 +1,6 @@
+/app.apk
+  Cache-Control: no-cache
+/meta.json
+  Cache-Control: no-cache
+/icon.svg
+  Cache-Control: no-cache
