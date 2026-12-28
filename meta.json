@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apkUrl": "https://wt.octest.top/app.apk",
-  "updateNotes": "新增更新检测与公告；注册页加入卖家微信二维码。",
+  "updateNotes": "安装包大幅瘦身（11MB → 1.7MB），功能不变。",
   "force": false,
   "announcement": {
     "id": 1,
