@@ -1,0 +1,12 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://wt.octest.top/app.apk",
+  "updateNotes": "新增更新检测与公告；注册页加入卖家微信二维码。",
+  "force": false,
+  "announcement": {
+    "id": 1,
+    "title": "欢迎使用校园热水机 Dt",
+    "body": "供水时段 11:00–13:00、17:30–00:00。\n遇到问题加卖家微信 Molotor（注册页有二维码）。"
+  }
+}
