@@ -1,8 +1,8 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 4,
+  "versionName": "1.3",
   "apkUrl": "https://wt.octest.top/app.apk",
-  "updateNotes": "安装包大幅瘦身（11MB → 1.7MB），功能不变。",
+  "updateNotes": "换新 Logo（花洒图标）。",
   "force": false,
   "announcement": {
     "id": 1,
