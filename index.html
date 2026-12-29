@@ -311,7 +311,7 @@
         <div class="small" style="padding-top:6px">粘贴卖家发给你的激活凭证即可使用</div>
       </div>
     </div>
-    <a class="card variant clickable" href="app.apk?v=1.3" download
+    <a class="card variant clickable" href="app.apk?v=1.4" download
        style="display:block;text-decoration:none;color:inherit">
       <div class="login-card-inner">
         <div class="row-between">
@@ -870,6 +870,13 @@ $('loginBtn').onclick = async () => {
 /* ===== 管理页 ===== */
 let balance = null, running = false, history = [], historyLoading = true;
 let busy = false, showActions = false, secondAnimating = false;
+let cooldownUntil = 0, cooldownTimer = null;  // 点开水后 10 秒内不许关水（校源网间隔限制）
+function cooldownLeft() { return Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000)); }
+function startCooldown() {
+  cooldownUntil = Date.now() + 10000;
+  clearInterval(cooldownTimer);
+  cooldownTimer = setInterval(() => { renderManage(); if (!cooldownLeft()) clearInterval(cooldownTimer); }, 200);
+}
 
 function setManageMsg(msg, ok) {
   const el = $('manageMsg');
@@ -891,11 +898,12 @@ function renderManage() {
     $('recentCard').classList.toggle('hidden', running || showActions);
   }
   const btn = $('toggleBtn');
-  btn.disabled = busy;
+  const cd = running ? cooldownLeft() : 0;
+  btn.disabled = busy || cd > 0;
   btn.classList.toggle('running', running);
   // 只在文字真的变化时才重建 span，否则每次 renderManage（点卡片、刷新）
   // 都会重触发 span 的淡入动画，开水按钮看起来在闪烁
-  const label = busy ? '处理中…' : running ? '关水' : '开水';
+  const label = busy ? '处理中…' : cd > 0 ? '关水（' + cd + 's）' : running ? '关水' : '开水';
   if (btn.dataset.label !== label) {
     btn.dataset.label = label;
     btn.innerHTML = '<span>' + label + '</span>';
@@ -1009,7 +1017,7 @@ $('recentCard').onclick = () => {
   renderRecords();
   refresh();
 };
-$('downloadBtn').onclick = () => { location.href = "app.apk?v=1.3"; };
+$('downloadBtn').onclick = () => { location.href = "app.apk?v=1.4"; };
 $('copyPromptBtn').onclick = async () => {
   if (await copyText(agentPrompt(cred)))
     setManageMsg('AI 提示词已复制，粘贴给你的 AI 即可使用', true);
@@ -1031,7 +1039,9 @@ $('revokeConfirm').onclick = async () => {
 };
 $('toggleBtn').onclick = async () => {
   if (busy) return;
+  if (running && cooldownLeft() > 0) return;
   busy = true;
+  if (!running) startCooldown();
   setManageMsg('');
   renderManage();
   showToast('请求已发送');
@@ -1066,8 +1076,9 @@ $('toggleBtn').onclick = async () => {
         if (!found) setManageMsg('已关水，未查到本次消费记录', true);
         refresh();
       }
-    } else setManageMsg(r.msg || '失败');
+    } else { if (!wasRunning) cooldownUntil = 0; setManageMsg(r.msg || '失败'); }
   } catch (e) {
+    cooldownUntil = 0;
     setManageMsg('网络错误：' + e.message);
   }
   busy = false;
